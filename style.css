@@ -1,0 +1,116 @@
+@font-face {
+    font-family: 'Gyahegi';
+    src: url('font/gyahegi/Gyahegi.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Latar belakang */
+body {
+    min-height: 100vh;
+    background-color: lightgray;
+    background-image: url('asset/sky2.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Overlay kotak latar belakang*/
+.overlay {
+    background-color: rgba(255, 255, 255, 0.45);
+    width: 80%;
+    max-width: 1200px;
+    height: calc(100vh - 80px);
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(4px);
+    box-sizing: border-box;
+}
+
+/* Judul */
+h1 {
+    font-family: 'Gyahegi', serif;
+    font-size: 40px;
+    color: #120239;
+    text-align: center;
+    font-feature-settings: "liga" 1, "calt" 1, "salt" 1, "ss01" 1;
+    padding: 10px;
+}
+
+/* Ikon */
+.ikon {
+    font-family: 'Gyahegi';
+    font-size: 50px;
+    color: #ffffff;
+    margin: 0 15px;
+}
+
+/* Paragraf */
+p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    color: #2a2344; 
+    font-weight: 400;
+    margin-bottom: 6px;
+}
+
+.overlay p:first-of-type {
+    margin-top: 15px;
+}
+
+/* Note */
+.note {
+    position: absolute;
+    bottom: 10px;
+    left: 15px;
+    font-size: 12px;
+    font-family: 'Poppins', sans-serif;
+    color: #2a2344;
+    opacity: 0.7;
+}
+
+
+/* Wrapper GIF kiri untuk animasi float vertikal */
+.sparkle-wrapper {
+    position: absolute;
+    top: 18px;
+    left: 10px;
+    width: 50px;   
+    height: 50px;
+    animation: float 5s infinite ease-in-out;
+}
+
+/* GIF kiri di dalam wrapper: scale + rotate + lebarnya lebih kecil */
+.left-sparkle {
+    width: 55px;
+    height: auto; 
+    transform: scaleX(-0.7) rotate(270deg);
+}
+
+/* GIF kanan bawah: float normal */
+.bottom-right {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 50px;
+    height: 50px;
+    animation: float 5s infinite ease-in-out;
+}
+
+/* Animasi float vertikal */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
